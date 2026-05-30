@@ -3,6 +3,8 @@ import { Screen, Button, EmptyState, Loader } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
 import { useFuelEntries } from '@/features/fuel';
 import { summarize } from '@/features/stats/calculations';
+import { EfficiencyChart, SpendingChart, CostPerKmBanner } from '@/features/stats';
+import { MIN_FILLUPS_FOR_TRENDS } from '@/shared/constants';
 import { HomeHero } from './components/HomeHero';
 import { StatsRow } from './components/StatsRow';
 import { RecentFillUps } from './components/RecentFillUps';
@@ -48,12 +50,16 @@ export function HomeScreen() {
   }
 
   const summary = summarize(entries);
+  const showCharts = entries.length >= MIN_FILLUPS_FOR_TRENDS;
   return (
     <Screen>
       <HomeHero totalSpent={summary.totalSpent} />
       <StatsRow summary={summary} />
       <Button label={t('home.addFillUp')} onPress={goToCapture} variant="secondary" icon="add" />
       <RecentFillUps entries={entries} onDelete={remove} />
+      {showCharts ? <EfficiencyChart entries={entries} /> : null}
+      {showCharts ? <SpendingChart entries={entries} /> : null}
+      {showCharts ? <CostPerKmBanner summary={summary} /> : null}
     </Screen>
   );
 }

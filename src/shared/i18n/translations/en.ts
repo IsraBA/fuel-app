@@ -34,6 +34,7 @@ export const en = {
     avgEfficiency: 'Avg efficiency',
     totalSpent: 'Total spent',
     costPerKm: 'Cost per km',
+    viewHistory: 'View all fill-ups',
   },
   capture: {
     title: 'New fill-up',

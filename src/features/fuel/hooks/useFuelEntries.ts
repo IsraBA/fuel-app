@@ -1,41 +1,29 @@
-import { useCallback, useState } from 'react';
-import { useFocusEffect } from 'expo-router';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { FuelEntry } from '@/shared/types';
 import { listVehicles, listFuelEntries, deleteFuelEntry } from '@/shared/lib/supabase';
+import { fuelKeys } from '@/shared/lib/query';
 
-/** Loads the user's fill-ups (for their first vehicle) and refetches on focus. */
+async function fetchEntries(): Promise<FuelEntry[]> {
+  const vehicles = await listVehicles();
+  return vehicles.length === 0 ? [] : listFuelEntries(vehicles[0].id);
+}
+
+/** All of the user's fill-ups, cached (no refetch flicker when switching tabs). */
 export function useFuelEntries() {
-  const [entries, setEntries] = useState<FuelEntry[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const qc = useQueryClient();
+  const query = useQuery({ queryKey: fuelKeys.entries, queryFn: fetchEntries });
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(false);
-    try {
-      const vehicles = await listVehicles();
-      setEntries(vehicles.length === 0 ? [] : await listFuelEntries(vehicles[0].id));
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const remove = async (id: string) => {
+    await deleteFuelEntry(id);
+    await qc.invalidateQueries({ queryKey: fuelKeys.entries });
+    await qc.invalidateQueries({ queryKey: fuelKeys.history });
+  };
 
-  const remove = useCallback(
-    async (id: string) => {
-      await deleteFuelEntry(id);
-      await load();
-    },
-    [load],
-  );
-
-  // Refetch whenever the screen regains focus (e.g. after saving a fill-up).
-  useFocusEffect(
-    useCallback(() => {
-      load();
-    }, [load]),
-  );
-
-  return { entries, loading, error, reload: load, remove };
+  return {
+    entries: query.data ?? [],
+    loading: query.isPending,
+    error: query.isError,
+    reload: query.refetch,
+    remove,
+  };
 }

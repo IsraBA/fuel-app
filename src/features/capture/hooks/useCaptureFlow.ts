@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import type { DraftFuelEntry, ExtractionResult } from '@/shared/types';
 import {
   extractFuelData,
   insertFuelEntry,
   getOrCreateDefaultVehicle,
 } from '@/shared/lib/supabase';
+import { fuelKeys } from '@/shared/lib/query';
 import { useI18n } from '@/shared/i18n';
 import { resolveFilledAt } from '../services/date';
 import { encodeForUpload, IMAGE_TOO_LARGE, type EncodedPhoto } from '../services/encode';
@@ -17,6 +19,7 @@ const EMPTY: ExtractionResult = { distanceKm: null, liters: null, price: null };
 /** Drives the capture phases: collect → analyze (AI) → confirm → save. */
 export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
   const { t } = useI18n();
+  const qc = useQueryClient();
   const [phase, setPhase] = useState<Phase>('collect');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +66,8 @@ export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
     try {
       const vehicleId = await getOrCreateDefaultVehicle();
       await insertFuelEntry({ ...draft, vehicleId });
+      await qc.invalidateQueries({ queryKey: fuelKeys.entries });
+      await qc.invalidateQueries({ queryKey: fuelKeys.history });
       onDone();
     } finally {
       setSaving(false);

@@ -22,6 +22,22 @@ export async function listFuelEntries(vehicleId: string): Promise<FuelEntry[]> {
   return (data as FuelEntryRow[]).map(rowToFuelEntry);
 }
 
+/** One page of a vehicle's fill-ups (newest first) for infinite scroll. */
+export async function listFuelEntriesPage(
+  vehicleId: string,
+  offset: number,
+  limit: number,
+): Promise<FuelEntry[]> {
+  const { data, error } = await supabase
+    .from(TABLES.fuelEntries)
+    .select('*')
+    .eq('vehicle_id', vehicleId)
+    .order('filled_at', { ascending: false })
+    .range(offset, offset + limit - 1);
+  if (error) throw error;
+  return (data as FuelEntryRow[]).map(rowToFuelEntry);
+}
+
 function toInsertRow(entry: NewFuelEntry, userId: string) {
   return {
     user_id: userId,

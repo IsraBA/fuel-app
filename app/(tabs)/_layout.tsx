@@ -29,10 +29,6 @@ export default function TabsLayout() {
         options={{ title: t('tabs.history'), tabBarIcon: tabIcon('time') }}
       />
       <Tabs.Screen
-        name="stats"
-        options={{ title: t('tabs.stats'), tabBarIcon: tabIcon('stats-chart') }}
-      />
-      <Tabs.Screen
         name="settings"
         options={{ title: t('tabs.settings'), tabBarIcon: tabIcon('settings') }}
       />

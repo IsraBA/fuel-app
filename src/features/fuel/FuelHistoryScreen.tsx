@@ -1,39 +1,50 @@
+import { FlatList } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Screen, EmptyState, Loader, SectionHeader } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
-import { useFuelEntries } from './hooks/useFuelEntries';
+import { spacing } from '@/shared/theme';
+import { useFuelHistory } from './hooks/useFuelHistory';
 import { FillUpRow } from './components/FillUpRow';
 
-/** Full list of the user's fill-ups, newest first. */
+/** Full, paginated list of the user's fill-ups (infinite scroll). */
 export function FuelHistoryScreen() {
   const { t } = useI18n();
-  const { entries, loading, error, reload, remove } = useFuelEntries();
+  const insets = useSafeAreaInsets();
+  const { entries, loading, error, loadMore, remove } = useFuelHistory();
 
-  if (loading) return <Screen><Loader /></Screen>;
+  if (loading) return <Screen scroll={false}><Loader /></Screen>;
   if (error) {
     return (
-      <Screen>
-        <EmptyState
-          icon="alert-circle-outline"
-          title={t('common.error')}
-          actionLabel={t('common.retry')}
-          onAction={reload}
-        />
+      <Screen scroll={false}>
+        <EmptyState icon="alert-circle-outline" title={t('common.error')} />
       </Screen>
     );
   }
   if (entries.length === 0) {
     return (
-      <Screen>
+      <Screen scroll={false}>
         <EmptyState icon="time-outline" title={t('home.emptyTitle')} body={t('home.emptyBody')} />
       </Screen>
     );
   }
   return (
-    <Screen>
-      <SectionHeader title={t('tabs.history')} />
-      {entries.map((entry, i) => (
-        <FillUpRow key={entry.id} entry={entry} index={i} onDelete={remove} />
-      ))}
+    <Screen scroll={false} padded={false}>
+      <FlatList
+        data={entries}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item, index }) => (
+          <FillUpRow entry={item} index={index} onDelete={remove} />
+        )}
+        ListHeaderComponent={<SectionHeader title={t('tabs.history')} />}
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.5}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          padding: spacing.lg,
+          paddingBottom: insets.bottom + spacing.xl,
+          gap: spacing.md,
+        }}
+      />
     </Screen>
   );
 }

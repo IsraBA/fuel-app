@@ -36,6 +36,7 @@ export const he: Translations = {
     avgEfficiency: 'צריכה ממוצעת',
     totalSpent: 'סה"כ הוצאה',
     costPerKm: 'עלות לק"מ',
+    viewHistory: 'כל התדלוקים',
   },
   capture: {
     title: 'תדלוק חדש',
