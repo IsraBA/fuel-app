@@ -55,10 +55,21 @@ export const en = {
     deleteTitle: 'Delete fill-up',
     deleteConfirm: 'Delete this fill-up? This cannot be undone.',
   },
+  stats: {
+    trends: 'Trends',
+    efficiency: 'Efficiency',
+    spending: 'Spending',
+    pricePerLiter: 'Price / liter',
+    lockedTitle: 'Almost there',
+    lockedBody: 'Add a few more fill-ups to unlock trends and insights.',
+    totalLiters: 'Total liters',
+    totalDistance: 'Total distance',
+  },
   units: {
     kmPerLiter: 'km/liter',
     litersPer100: 'liter/100km',
     liter: 'L',
+    km: 'km',
     currency: '₪',
   },
   settings: {

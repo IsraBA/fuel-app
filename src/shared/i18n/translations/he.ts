@@ -57,10 +57,21 @@ export const he: Translations = {
     deleteTitle: 'מחיקת תדלוק',
     deleteConfirm: 'למחוק את התדלוק הזה? לא ניתן לבטל.',
   },
+  stats: {
+    trends: 'מגמות',
+    efficiency: 'צריכה',
+    spending: 'הוצאה',
+    pricePerLiter: 'מחיר / ליטר',
+    lockedTitle: 'כמעט שם',
+    lockedBody: 'הוסף עוד כמה תדלוקים כדי לפתוח מגמות ותובנות.',
+    totalLiters: 'סה"כ ליטרים',
+    totalDistance: 'סה"כ מרחק',
+  },
   units: {
     kmPerLiter: 'ק"מ/ליטר',
     litersPer100: 'ליטר/100ק"מ',
     liter: 'ליטר',
+    km: 'ק"מ',
     currency: '₪',
   },
   settings: {
