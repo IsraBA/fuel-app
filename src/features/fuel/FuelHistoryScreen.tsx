@@ -6,7 +6,7 @@ import { FillUpRow } from './components/FillUpRow';
 /** Full list of the user's fill-ups, newest first. */
 export function FuelHistoryScreen() {
   const { t } = useI18n();
-  const { entries, loading, error, reload } = useFuelEntries();
+  const { entries, loading, error, reload, remove } = useFuelEntries();
 
   if (loading) return <Screen><Loader /></Screen>;
   if (error) {
@@ -32,7 +32,7 @@ export function FuelHistoryScreen() {
     <Screen>
       <SectionHeader title={t('tabs.history')} />
       {entries.map((entry, i) => (
-        <FillUpRow key={entry.id} entry={entry} index={i} />
+        <FillUpRow key={entry.id} entry={entry} index={i} onDelete={remove} />
       ))}
     </Screen>
   );

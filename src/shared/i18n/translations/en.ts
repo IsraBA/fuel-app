@@ -51,6 +51,10 @@ export const en = {
     permissionNeeded: 'Camera/gallery permission is required.',
     imageTooLarge: 'One of the photos is over 10MB. Please use a smaller image.',
   },
+  fuel: {
+    deleteTitle: 'Delete fill-up',
+    deleteConfirm: 'Delete this fill-up? This cannot be undone.',
+  },
   units: {
     kmPerLiter: 'km/liter',
     litersPer100: 'liter/100km',

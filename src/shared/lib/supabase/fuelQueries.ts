@@ -36,7 +36,7 @@ function toInsertRow(entry: NewFuelEntry, userId: string) {
   };
 }
 
-export async function insertFuelEntry(entry: NewFuelEntry): Promise<FuelEntry> {
+export async function insertFuelEntry(entry: NewFuelEntry): Promise<FuelEntry | null> {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) throw new Error('Not authenticated');
   const { data, error } = await supabase
@@ -44,7 +44,11 @@ export async function insertFuelEntry(entry: NewFuelEntry): Promise<FuelEntry> {
     .insert(toInsertRow(entry, auth.user.id))
     .select('*')
     .single();
-  if (error) throw error;
+  // 23505 = unique violation: an identical fill-up already exists → keep one.
+  if (error) {
+    if (error.code === '23505') return null;
+    throw error;
+  }
   return rowToFuelEntry(data as FuelEntryRow);
 }
 

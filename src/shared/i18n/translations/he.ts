@@ -53,6 +53,10 @@ export const he: Translations = {
     permissionNeeded: 'נדרשת הרשאת מצלמה/גלריה.',
     imageTooLarge: 'אחת התמונות גדולה מ-10MB. נא להשתמש בתמונה קטנה יותר.',
   },
+  fuel: {
+    deleteTitle: 'מחיקת תדלוק',
+    deleteConfirm: 'למחוק את התדלוק הזה? לא ניתן לבטל.',
+  },
   units: {
     kmPerLiter: 'ק"מ/ליטר',
     litersPer100: 'ליטר/100ק"מ',
