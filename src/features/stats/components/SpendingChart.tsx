@@ -30,6 +30,7 @@ export function SpendingChart({ entries }: { entries: FuelEntry[] }) {
         height={180}
         chartConfig={config}
         bezier
+        fromZero
         withInnerLines={false}
         withOuterLines={false}
         onDataPointClick={({ index }) => setSelected(index)}
