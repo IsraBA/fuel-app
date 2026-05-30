@@ -1,0 +1,66 @@
+import type { Translations } from './en';
+
+/** Hebrew translations. Typed as Translations so it must match en exactly. */
+export const he: Translations = {
+  common: {
+    appName: 'דלק',
+    save: 'שמירה',
+    cancel: 'ביטול',
+    confirm: 'אישור',
+    edit: 'עריכה',
+    delete: 'מחיקה',
+    loading: 'טוען…',
+    retry: 'נסה שוב',
+    error: 'משהו השתבש',
+  },
+  tabs: {
+    home: 'בית',
+    history: 'היסטוריה',
+    stats: 'סטטיסטיקות',
+    settings: 'הגדרות',
+  },
+  auth: {
+    signIn: 'התחברות',
+    signUp: 'יצירת חשבון',
+    email: 'אימייל',
+    password: 'סיסמה',
+    toggleToSignUp: 'אין חשבון? הרשמה',
+    toggleToSignIn: 'יש חשבון? התחברות',
+  },
+  home: {
+    title: 'הדלק שלך',
+    addFillUp: 'הוספת תדלוק',
+    emptyTitle: 'אין עדיין תדלוקים',
+    emptyBody: 'צלם את מד הטריפ ואת העמדה כדי להתחיל.',
+    avgEfficiency: 'צריכה ממוצעת',
+    totalSpent: 'סה"כ הוצאה',
+    costPerKm: 'עלות לק"מ',
+  },
+  capture: {
+    title: 'תדלוק חדש',
+    pickPhotos: 'בחירת תמונות',
+    takePhotos: 'צילום תמונות',
+    analyzing: 'קורא את התמונות…',
+    distanceKm: 'מרחק (ק"מ)',
+    liters: 'ליטרים',
+    price: 'מחיר',
+    date: 'תאריך',
+    missingField: 'נא למלא שדה זה',
+  },
+  units: {
+    kmPerLiter: 'ק"מ/ל',
+    litersPer100: 'ל/100ק"מ',
+    currency: '₪',
+  },
+  settings: {
+    title: 'הגדרות',
+    language: 'שפה',
+    appearance: 'מראה',
+    system: 'מערכת',
+    light: 'בהיר',
+    dark: 'כהה',
+    hebrew: 'עברית',
+    english: 'English',
+    signOut: 'התנתקות',
+  },
+};

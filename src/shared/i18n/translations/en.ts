@@ -1,0 +1,66 @@
+/** English translations. This object's shape is the source of truth (Translations). */
+export const en = {
+  common: {
+    appName: 'Fuel',
+    save: 'Save',
+    cancel: 'Cancel',
+    confirm: 'Confirm',
+    edit: 'Edit',
+    delete: 'Delete',
+    loading: 'Loading…',
+    retry: 'Try again',
+    error: 'Something went wrong',
+  },
+  tabs: {
+    home: 'Home',
+    history: 'History',
+    stats: 'Stats',
+    settings: 'Settings',
+  },
+  auth: {
+    signIn: 'Sign in',
+    signUp: 'Create account',
+    email: 'Email',
+    password: 'Password',
+    toggleToSignUp: 'No account? Sign up',
+    toggleToSignIn: 'Have an account? Sign in',
+  },
+  home: {
+    title: 'Your fuel',
+    addFillUp: 'Add fill-up',
+    emptyTitle: 'No fill-ups yet',
+    emptyBody: 'Snap your trip meter and the pump to get started.',
+    avgEfficiency: 'Avg efficiency',
+    totalSpent: 'Total spent',
+    costPerKm: 'Cost per km',
+  },
+  capture: {
+    title: 'New fill-up',
+    pickPhotos: 'Choose photos',
+    takePhotos: 'Take photos',
+    analyzing: 'Reading your photos…',
+    distanceKm: 'Distance (km)',
+    liters: 'Liters',
+    price: 'Price',
+    date: 'Date',
+    missingField: 'Please fill this in',
+  },
+  units: {
+    kmPerLiter: 'km/L',
+    litersPer100: 'L/100km',
+    currency: '₪',
+  },
+  settings: {
+    title: 'Settings',
+    language: 'Language',
+    appearance: 'Appearance',
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark',
+    hebrew: 'עברית',
+    english: 'English',
+    signOut: 'Sign out',
+  },
+};
+
+export type Translations = typeof en;
