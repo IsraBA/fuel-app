@@ -27,6 +27,9 @@ export function AuthForm() {
         autoCapitalize="none"
       />
       {f.error ? <Txt style={{ color: colors.negative }}>{f.error}</Txt> : null}
+      {f.confirmSent ? (
+        <Txt style={{ color: colors.positive }}>{t('auth.checkEmail')}</Txt>
+      ) : null}
       <Button
         label={t(isSignin ? 'auth.signIn' : 'auth.signUp')}
         onPress={f.submit}

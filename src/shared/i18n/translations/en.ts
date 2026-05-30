@@ -24,6 +24,7 @@ export const en = {
     password: 'Password',
     toggleToSignUp: 'No account? Sign up',
     toggleToSignIn: 'Have an account? Sign in',
+    checkEmail: 'We sent you a confirmation email. Confirm it, then sign in.',
   },
   home: {
     title: 'Your fuel',

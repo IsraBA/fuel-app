@@ -26,6 +26,7 @@ export const he: Translations = {
     password: 'סיסמה',
     toggleToSignUp: 'אין חשבון? הרשמה',
     toggleToSignIn: 'יש חשבון? התחברות',
+    checkEmail: 'שלחנו לך מייל אישור. אשר אותו ואז התחבר.',
   },
   home: {
     title: 'הדלק שלך',
