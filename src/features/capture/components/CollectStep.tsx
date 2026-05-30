@@ -1,18 +1,20 @@
 import { View, Pressable, Alert } from 'react-native';
 import { Txt, Button } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
-import { spacing } from '@/shared/theme';
+import { useTheme, spacing } from '@/shared/theme';
 import { pickTwoPhotos, takeTwoPhotos } from '../services/photos';
 import type { CapturedPhoto } from '../types';
 
 interface Props {
   onPhotos: (photos: CapturedPhoto[]) => void;
   onManual: () => void;
+  error?: string | null;
 }
 
 /** Step 1: two big actions (upload / take) + a small manual-entry link. */
-export function CollectStep({ onPhotos, onManual }: Props) {
+export function CollectStep({ onPhotos, onManual, error }: Props) {
   const { t } = useI18n();
+  const { colors } = useTheme();
   const run = async (fn: () => Promise<CapturedPhoto[]>) => {
     try {
       const photos = await fn();
@@ -26,6 +28,7 @@ export function CollectStep({ onPhotos, onManual }: Props) {
   return (
     <View style={{ gap: spacing.md }}>
       <Txt tone="muted">{t('capture.instructions')}</Txt>
+      {error ? <Txt style={{ color: colors.negative }}>{error}</Txt> : null}
       <Button label={t('capture.uploadPhotos')} icon="images" onPress={() => run(pickTwoPhotos)} />
       <Button
         label={t('capture.takePhotos')}

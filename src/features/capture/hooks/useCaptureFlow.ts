@@ -32,13 +32,19 @@ export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
       setPhotos(encoded); // preview shows exactly what was sent to the AI
       const payload = encoded.map((e) => ({ base64: e.base64, mimeType: e.mimeType }));
       form.prefill(await extractFuelData(payload), resolveFilledAt(captured));
+      setPhase('confirm');
     } catch (e) {
-      console.warn('extract-fuel-data failed', e);
       const message = e instanceof Error ? e.message : String(e);
-      setError(message === IMAGE_TOO_LARGE ? t('capture.imageTooLarge') : message);
+      if (message === IMAGE_TOO_LARGE) {
+        setError(t('capture.imageTooLarge'));
+        setPhase('collect'); // stay on the buttons screen, don't fall to manual
+        return;
+      }
+      console.warn('extract-fuel-data failed', e);
+      setError(message);
       form.prefill(EMPTY, resolveFilledAt(captured));
+      setPhase('confirm');
     }
-    setPhase('confirm');
   };
 
   const manual = () => {

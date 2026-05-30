@@ -31,7 +31,7 @@ export function CaptureScreen() {
     <Screen>
       <CaptureHeader title={t('capture.title')} onBack={onBack} />
       {flow.phase === 'collect' ? (
-        <CollectStep onPhotos={flow.analyze} onManual={flow.manual} />
+        <CollectStep onPhotos={flow.analyze} onManual={flow.manual} error={flow.error} />
       ) : null}
       {flow.phase === 'analyzing' ? <AnalyzingStep /> : null}
       {flow.phase === 'confirm' ? (
