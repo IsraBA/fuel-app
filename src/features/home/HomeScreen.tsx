@@ -1,19 +1,38 @@
 import { router } from 'expo-router';
-import { Screen, Button, EmptyState } from '@/shared/ui';
+import { Screen, Button, EmptyState, Loader } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
+import { useFuelEntries } from '@/features/fuel';
 import { summarize } from '@/features/stats/calculations';
-import { MOCK_ENTRIES } from './mockData';
 import { HomeHero } from './components/HomeHero';
 import { StatsRow } from './components/StatsRow';
 import { RecentFillUps } from './components/RecentFillUps';
 
 const goToCapture = () => router.push('/capture');
 
-/** Dashboard. Currently reads MOCK_ENTRIES; swaps to real data once DB is wired. */
+/** Dashboard: headline metrics + recent fill-ups, from live data. */
 export function HomeScreen() {
   const { t } = useI18n();
-  const entries = MOCK_ENTRIES;
+  const { entries, loading, error, reload } = useFuelEntries();
 
+  if (loading) {
+    return (
+      <Screen>
+        <Loader />
+      </Screen>
+    );
+  }
+  if (error) {
+    return (
+      <Screen>
+        <EmptyState
+          icon="alert-circle-outline"
+          title={t('common.error')}
+          actionLabel={t('common.retry')}
+          onAction={reload}
+        />
+      </Screen>
+    );
+  }
   if (entries.length === 0) {
     return (
       <Screen>

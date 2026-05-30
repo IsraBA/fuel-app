@@ -6,7 +6,7 @@ import { useI18n } from '@/shared/i18n';
 import { formatDate, formatDecimal } from '@/shared/utils/format';
 import { useTheme, spacing } from '@/shared/theme';
 
-/** A single fill-up row: date + efficiency on one side, price on the other. */
+/** A single fill-up row: efficiency + date/liters on one side, price on the other. */
 export function FillUpRow({ entry, index = 0 }: { entry: FuelEntry; index?: number }) {
   const { t } = useI18n();
   const { pastels } = useTheme();

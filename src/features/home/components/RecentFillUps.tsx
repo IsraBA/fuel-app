@@ -3,7 +3,7 @@ import type { FuelEntry } from '@/shared/types';
 import { SectionHeader } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
 import { spacing } from '@/shared/theme';
-import { FillUpRow } from './FillUpRow';
+import { FillUpRow } from '@/features/fuel';
 
 const MAX_RECENT = 4;
 
