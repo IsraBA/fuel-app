@@ -1,11 +1,10 @@
-import { Modal, useWindowDimensions, View, Pressable } from 'react-native';
-import { GestureHandlerRootView, GestureDetector } from 'react-native-gesture-handler';
-import Animated from 'react-native-reanimated';
+import { Modal, View, Pressable } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import Gallery from 'react-native-awesome-gallery';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing } from '@/shared/theme';
 import { useI18n } from '@/shared/i18n';
-import { useZoomGestures } from '../hooks/useZoomGestures';
 
 function CloseButton({ onClose }: { onClose: () => void }) {
   const insets = useSafeAreaInsets();
@@ -21,25 +20,19 @@ function CloseButton({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Zoomable({ uri, onClose }: { uri: string; onClose: () => void }) {
-  const { width, height } = useWindowDimensions();
-  const { gesture, style } = useZoomGestures(onClose);
-  return (
-    <GestureDetector gesture={gesture}>
-      <Animated.Image source={{ uri }} style={[{ width, height }, style]} resizeMode="contain" />
-    </GestureDetector>
-  );
+interface Props {
+  uris: string[];
+  index: number | null;
+  onClose: () => void;
 }
 
-/** Full-screen, zoomable, swipe-to-close image viewer (works on New Arch). */
-export function FullScreenPhoto({ uri, onClose }: { uri: string | null; onClose: () => void }) {
+/** Natural full-screen gallery: pinch/pan/double-tap zoom + swipe to dismiss. */
+export function FullScreenPhoto({ uris, index, onClose }: Props) {
   return (
-    <Modal visible={Boolean(uri)} transparent animationType="fade" onRequestClose={onClose}>
-      <GestureHandlerRootView style={{ flex: 1 }}>
-        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.97)', justifyContent: 'center' }}>
-          {uri ? <Zoomable uri={uri} onClose={onClose} /> : null}
-          <CloseButton onClose={onClose} />
-        </View>
+    <Modal visible={index !== null} transparent animationType="fade" onRequestClose={onClose}>
+      <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#000' }}>
+        <Gallery data={uris} initialIndex={index ?? 0} onSwipeToClose={onClose} />
+        <CloseButton onClose={onClose} />
       </GestureHandlerRootView>
     </Modal>
   );
