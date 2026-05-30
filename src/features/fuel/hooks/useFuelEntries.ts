@@ -23,7 +23,6 @@ export function useFuelEntries() {
     entries: query.data ?? [],
     loading: query.isPending,
     error: query.isError,
-    refreshing: query.isRefetching,
     reload: () => query.refetch(),
     remove,
   };

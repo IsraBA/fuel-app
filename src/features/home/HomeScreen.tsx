@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { router } from 'expo-router';
 import { Screen, Button, EmptyState, Loader } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
 import { useFuelEntries } from '@/features/fuel';
 import { summarize } from '@/features/stats/calculations';
-import { EfficiencyChart, SpendingChart, CostPerKmBanner } from '@/features/stats';
+import { EfficiencyChart, SpendingChart, TotalDistanceBanner } from '@/features/stats';
 import { MIN_FILLUPS_FOR_TRENDS } from '@/shared/constants';
 import { HomeHero } from './components/HomeHero';
 import { StatsRow } from './components/StatsRow';
@@ -14,7 +15,16 @@ const goToCapture = () => router.push('/capture');
 /** Dashboard: headline metrics + recent fill-ups, from live data. */
 export function HomeScreen() {
   const { t } = useI18n();
-  const { entries, loading, error, refreshing, reload, remove } = useFuelEntries();
+  const { entries, loading, error, reload, remove } = useFuelEntries();
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await reload();
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -52,14 +62,14 @@ export function HomeScreen() {
   const summary = summarize(entries);
   const showCharts = entries.length >= MIN_FILLUPS_FOR_TRENDS;
   return (
-    <Screen refreshing={refreshing} onRefresh={reload}>
+    <Screen refreshing={refreshing} onRefresh={onRefresh}>
       <HomeHero totalSpent={summary.totalSpent} />
       <StatsRow summary={summary} />
       <Button label={t('home.addFillUp')} onPress={goToCapture} variant="secondary" icon="add" />
       <RecentFillUps entries={entries} onDelete={remove} />
       {showCharts ? <EfficiencyChart entries={entries} /> : null}
       {showCharts ? <SpendingChart entries={entries} /> : null}
-      {showCharts ? <CostPerKmBanner summary={summary} /> : null}
+      {showCharts ? <TotalDistanceBanner summary={summary} /> : null}
     </Screen>
   );
 }

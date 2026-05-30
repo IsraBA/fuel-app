@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Screen, EmptyState, Loader, SectionHeader } from '@/shared/ui';
@@ -11,7 +12,16 @@ export function FuelHistoryScreen() {
   const { t } = useI18n();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { entries, loading, error, refreshing, reload, loadMore, remove } = useFuelHistory();
+  const { entries, loading, error, reload, loadMore, remove } = useFuelHistory();
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await reload();
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   if (loading) return <Screen scroll={false}><Loader /></Screen>;
   if (error) {
@@ -43,7 +53,7 @@ export function FuelHistoryScreen() {
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
-            onRefresh={reload}
+            onRefresh={onRefresh}
             tintColor={colors.primary}
             colors={[colors.primary]}
           />
