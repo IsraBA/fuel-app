@@ -3,7 +3,8 @@
     "allow": [
       "Bash(npm test *)",
       "Bash(npx tsc *)",
-      "Bash(echo \"TSC exit: $?\")"
+      "Bash(echo \"TSC exit: $?\")",
+      "Bash(npx expo *)"
     ]
   }
 }
