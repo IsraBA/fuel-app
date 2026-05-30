@@ -7,12 +7,13 @@ interface Props {
   label: string;
   value: string;
   unit?: string;
+  tint?: string; // pastel background for a livelier look
 }
 
 /** Compact metric card: small label over a big value with an optional unit. */
-export function StatTile({ label, value, unit }: Props) {
+export function StatTile({ label, value, unit, tint }: Props) {
   return (
-    <Card style={{ flex: 1, gap: spacing.xs }}>
+    <Card style={{ flex: 1, gap: spacing.xs, backgroundColor: tint, alignItems: 'flex-start' }}>
       <Txt variant="caption" tone="muted">
         {label}
       </Txt>

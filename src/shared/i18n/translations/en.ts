@@ -46,8 +46,9 @@ export const en = {
     missingField: 'Please fill this in',
   },
   units: {
-    kmPerLiter: 'km/L',
-    litersPer100: 'L/100km',
+    kmPerLiter: 'km/liter',
+    litersPer100: 'liter/100km',
+    liter: 'L',
     currency: '₪',
   },
   settings: {

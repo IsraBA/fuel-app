@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, spacing } from '@/shared/theme';
+import { useI18n } from '@/shared/i18n';
 
 interface Props {
   children: ReactNode;
@@ -9,11 +10,17 @@ interface Props {
   padded?: boolean;
 }
 
-/** Themed, safe-area-aware page container. */
+/** Themed, safe-area-aware page container. Sets layout direction by language. */
 export function Screen({ children, scroll = true, padded = true }: Props) {
   const { colors } = useTheme();
+  const { isRTL } = useI18n();
   const insets = useSafeAreaInsets();
-  const base = { flex: 1, backgroundColor: colors.background, paddingTop: insets.top };
+  const base = {
+    flex: 1,
+    backgroundColor: colors.background,
+    paddingTop: insets.top,
+    direction: isRTL ? ('rtl' as const) : ('ltr' as const),
+  };
   const content = padded ? { padding: spacing.lg, gap: spacing.lg } : undefined;
 
   if (!scroll) return <View style={[base, content]}>{children}</View>;

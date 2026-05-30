@@ -1,5 +1,6 @@
 import { Text, type TextProps } from 'react-native';
 import { useTheme, fontSize } from '@/shared/theme';
+import { useI18n } from '@/shared/i18n';
 
 type Variant = 'display' | 'heading' | 'title' | 'label' | 'body' | 'caption';
 type Tone = 'default' | 'muted' | 'faint' | 'primary';
@@ -22,6 +23,7 @@ const SIZES: Record<Variant, number> = {
 /** Themed text. The single way to render text — never use raw <Text>. */
 export function Txt({ variant = 'body', tone = 'default', bold, style, ...rest }: Props) {
   const { colors } = useTheme();
+  const { isRTL } = useI18n();
   const toneColor = {
     default: colors.text,
     muted: colors.textMuted,
@@ -31,7 +33,17 @@ export function Txt({ variant = 'body', tone = 'default', bold, style, ...rest }
   return (
     <Text
       {...rest}
-      style={[{ fontSize: SIZES[variant], color: toneColor, fontWeight: bold ? '700' : '400' }, style]}
+      style={[
+        {
+          fontSize: SIZES[variant],
+          color: toneColor,
+          fontWeight: bold ? '700' : '400',
+          // Block alignment is handled by container flex-start/end (logical,
+          // direction-aware). writingDirection keeps mixed bidi text correct.
+          writingDirection: isRTL ? 'rtl' : 'ltr',
+        },
+        style,
+      ]}
     />
   );
 }

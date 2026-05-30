@@ -1,5 +1,3 @@
-import { I18nManager } from 'react-native';
-import { reloadAppAsync } from 'expo';
 import { getLocales } from 'expo-localization';
 import type { Translations } from './translations/en';
 
@@ -21,13 +19,8 @@ export function deviceLanguage(): Language {
 }
 
 /**
- * Applies layout direction. Changing RTL/LTR at runtime requires a reload for
- * native layout to flip, so we reload only when the direction actually changes.
+ * Layout direction is driven via the `direction` style prop on containers
+ * (see Screen) rather than I18nManager.forceRTL — the native flip is unreliable
+ * in Expo Go and needs a full restart. This way RTL works everywhere, instantly.
  */
-export function applyDirection(isRTL: boolean): void {
-  I18nManager.allowRTL(true);
-  if (I18nManager.isRTL !== isRTL) {
-    I18nManager.forceRTL(isRTL);
-    void reloadAppAsync();
-  }
-}
+export type Direction = 'ltr' | 'rtl';

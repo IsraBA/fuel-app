@@ -48,8 +48,9 @@ export const he: Translations = {
     missingField: 'נא למלא שדה זה',
   },
   units: {
-    kmPerLiter: 'ק"מ/ל',
-    litersPer100: 'ל/100ק"מ',
+    kmPerLiter: 'ק"מ/ליטר',
+    litersPer100: 'ליטר/100ק"מ',
+    liter: 'ליטר',
     currency: '₪',
   },
   settings: {

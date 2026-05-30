@@ -9,13 +9,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { en } from './translations/en';
 import { he } from './translations/he';
-import {
-  applyDirection,
-  deviceLanguage,
-  lookup,
-  type Language,
-  type LocalePref,
-} from './utils';
+import { deviceLanguage, lookup, type Language, type LocalePref } from './utils';
 
 const STORAGE_KEY = 'pref.locale';
 
@@ -46,7 +40,6 @@ function usePersistedLocale(): [LocalePref, (p: LocalePref) => void] {
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [pref, setLocale] = usePersistedLocale();
   const language: Language = pref === 'system' ? deviceLanguage() : pref;
-  useEffect(() => applyDirection(language === 'he'), [language]);
   const value = useMemo<I18nValue>(
     () => ({
       t: (path: string) => lookup(language === 'he' ? he : en, path),

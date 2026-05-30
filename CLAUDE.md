@@ -40,8 +40,29 @@ cost, trends, and insights. Built for personal use now, possibly public later.
 12. **Secrets never in the client.** Gemini key lives only in the Edge Function. `.env.local`
     is gitignored. The Supabase `service_role` key never touches the app.
 13. **Every screen handles loading / empty / error states.**
-14. **RTL + accessibility** from the start (the app is in Hebrew).
+14. **Bilingual (He/En) + RTL/LTR + accessibility** from the start. See conventions below.
 15. **Pure calculation functions must have tests** (`.test.ts` beside them).
+
+## Styling, i18n & RTL conventions
+
+These are battle-tested rules for this codebase — follow them exactly.
+
+- **All user-facing text goes through i18n.** Use `useI18n().t('section.key')`; never hardcode
+  strings. Add keys to both `src/shared/i18n/translations/en.ts` and `he.ts` (Hebrew is typed
+  against the English shape, so both must stay in sync).
+- **Never use raw `<Text>` or hardcoded colors.** Use `<Txt>` from `src/shared/ui` and
+  `useTheme().colors` tokens. The app supports light/dark (system + manual override).
+- **Direction is style-driven, not `I18nManager.forceRTL`.** `forceRTL` needs a native restart
+  and is unreliable in Expo Go. `Screen` sets the `direction` style from `useI18n().isRTL`, and
+  it cascades to children (flex rows flip automatically).
+- **Align with logical flex, not `textAlign` left/right.** To align text/blocks to the start,
+  use `alignItems: 'flex-start'` (or `'flex-end'`) on the container — these flip with `direction`.
+  Avoid `textAlign: 'left'/'right'` and physical `marginLeft`/`Right`; use `start`/`end` and `gap`.
+- **Numbers/money always read LTR.** The `Money` component forces `direction: 'ltr'` internally
+  so amounts never reverse (e.g. `290.00`, not `00.290`), while still hugging the logical start.
+- **Icons on fixed-color chips need an explicit `fg`.** `IconChip` derives icon color from the
+  theme by default; on an always-white (or always-dark) background, pass `fg` so it stays correct
+  in both light and dark modes.
 
 ## Where things live (navigation map)
 
@@ -54,19 +75,23 @@ cost, trends, and insights. Built for personal use now, possibly public later.
 | The capture / confirm flow | `src/features/capture/` |
 | Charts & insights UI | `src/features/stats/` |
 | A shared/generic component | `src/shared/ui/` |
-| Colors / design tokens / RTL | `src/shared/theme/` |
+| Colors / design tokens / theming | `src/shared/theme/` |
+| Translations (He/En) | `src/shared/i18n/translations/` |
+| A shared UI primitive | `src/shared/ui/` |
 | DB schema or RLS policies | `supabase/migrations/` |
 | A route / screen registration | `app/` |
 
 ## Common commands
 
-> Filled in as the project is set up.
+> Expo SDK 54 (Expo Go compatible). Use `npx expo start -c` after dependency/SDK changes.
 
 ```
 # install            npm install
-# run (dev)          npx expo start
-# tests              <tbd>
-# lint               <tbd>
+# run (dev)          npx expo start            # add -c to clear Metro cache
+# tests              npm test                  # vitest, pure calc/util layer
+# type-check         npx tsc --noEmit
+# lint               npm run lint
+# format             npm run format
 # deploy function    npx supabase functions deploy extract-fuel-data
 ```
 

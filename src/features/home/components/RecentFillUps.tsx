@@ -13,8 +13,8 @@ export function RecentFillUps({ entries }: { entries: FuelEntry[] }) {
   return (
     <View style={{ gap: spacing.md }}>
       <SectionHeader title={t('tabs.history')} />
-      {entries.slice(0, MAX_RECENT).map((entry) => (
-        <FillUpRow key={entry.id} entry={entry} />
+      {entries.slice(0, MAX_RECENT).map((entry, i) => (
+        <FillUpRow key={entry.id} entry={entry} index={i} />
       ))}
     </View>
   );

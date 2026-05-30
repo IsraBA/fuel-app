@@ -33,7 +33,7 @@ export function HomeScreen() {
     <Screen>
       <HomeHero totalSpent={summary.totalSpent} />
       <StatsRow summary={summary} />
-      <Button label={t('home.addFillUp')} onPress={goToCapture} />
+      <Button label={t('home.addFillUp')} onPress={goToCapture} variant="secondary" icon="add" />
       <RecentFillUps entries={entries} />
     </Screen>
   );
