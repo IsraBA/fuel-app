@@ -34,6 +34,8 @@ export function useFuelHistory() {
     entries: query.data?.pages.flat() ?? [],
     loading: query.isPending,
     error: query.isError,
+    refreshing: query.isRefetching,
+    reload: () => query.refetch(),
     loadMore,
     remove,
   };

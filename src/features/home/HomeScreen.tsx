@@ -14,7 +14,7 @@ const goToCapture = () => router.push('/capture');
 /** Dashboard: headline metrics + recent fill-ups, from live data. */
 export function HomeScreen() {
   const { t } = useI18n();
-  const { entries, loading, error, reload, remove } = useFuelEntries();
+  const { entries, loading, error, refreshing, reload, remove } = useFuelEntries();
 
   if (loading) {
     return (
@@ -52,7 +52,7 @@ export function HomeScreen() {
   const summary = summarize(entries);
   const showCharts = entries.length >= MIN_FILLUPS_FOR_TRENDS;
   return (
-    <Screen>
+    <Screen refreshing={refreshing} onRefresh={reload}>
       <HomeHero totalSpent={summary.totalSpent} />
       <StatsRow summary={summary} />
       <Button label={t('home.addFillUp')} onPress={goToCapture} variant="secondary" icon="add" />

@@ -1,16 +1,17 @@
-import { FlatList } from 'react-native';
+import { FlatList, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Screen, EmptyState, Loader, SectionHeader } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
-import { spacing } from '@/shared/theme';
+import { useTheme, spacing } from '@/shared/theme';
 import { useFuelHistory } from './hooks/useFuelHistory';
 import { FillUpRow } from './components/FillUpRow';
 
 /** Full, paginated list of the user's fill-ups (infinite scroll). */
 export function FuelHistoryScreen() {
   const { t } = useI18n();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { entries, loading, error, loadMore, remove } = useFuelHistory();
+  const { entries, loading, error, refreshing, reload, loadMore, remove } = useFuelHistory();
 
   if (loading) return <Screen scroll={false}><Loader /></Screen>;
   if (error) {
@@ -39,6 +40,14 @@ export function FuelHistoryScreen() {
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={reload}
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        }
         contentContainerStyle={{
           padding: spacing.lg,
           paddingBottom: insets.bottom + spacing.xl,

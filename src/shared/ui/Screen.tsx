@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, View, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, spacing } from '@/shared/theme';
 import { useI18n } from '@/shared/i18n';
@@ -8,10 +8,13 @@ interface Props {
   children: ReactNode;
   scroll?: boolean;
   padded?: boolean;
+  /** Enable pull-to-refresh (only when scrolling). */
+  refreshing?: boolean;
+  onRefresh?: () => void;
 }
 
 /** Themed, safe-area-aware page container. Sets layout direction by language. */
-export function Screen({ children, scroll = true, padded = true }: Props) {
+export function Screen({ children, scroll = true, padded = true, refreshing, onRefresh }: Props) {
   const { colors } = useTheme();
   const { isRTL } = useI18n();
   const insets = useSafeAreaInsets();
@@ -29,6 +32,16 @@ export function Screen({ children, scroll = true, padded = true }: Props) {
       style={base}
       contentContainerStyle={[content, { paddingBottom: insets.bottom + spacing.xl }]}
       showsVerticalScrollIndicator={false}
+      refreshControl={
+        onRefresh ? (
+          <RefreshControl
+            refreshing={Boolean(refreshing)}
+            onRefresh={onRefresh}
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        ) : undefined
+      }
     >
       {children}
     </ScrollView>
