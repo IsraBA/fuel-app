@@ -26,7 +26,14 @@
     },
     "plugins": [
       "expo-router",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow access to your photos to add fill-up images.",
+          "cameraPermission": "Allow camera access to photograph your odometer and pump."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

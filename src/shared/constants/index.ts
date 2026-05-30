@@ -17,3 +17,6 @@ export const EXTRACT_FUNCTION = 'extract-fuel-data';
 
 /** Radius (meters) around a gas station that triggers the capture reminder. */
 export const GEOFENCE_RADIUS_METERS = 120;
+
+/** Default vehicle name created on first save (rename in vehicle settings later). */
+export const DEFAULT_VEHICLE_NAME = 'My car';

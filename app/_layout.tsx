@@ -4,6 +4,7 @@ import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { AppProviders } from '@/shared/providers/AppProviders';
 import { useTheme } from '@/shared/theme';
+import { useI18n } from '@/shared/i18n';
 import { useAuth } from '@/features/auth';
 
 /** Redirects to /login when signed out, and away from it once signed in. */
@@ -20,6 +21,7 @@ function useProtectedRoute(session: unknown, loading: boolean) {
 
 function RootNavigator() {
   const { colors, scheme } = useTheme();
+  const { t } = useI18n();
   const { session, loading } = useAuth();
   useProtectedRoute(session, loading);
   return (
@@ -30,7 +32,19 @@ function RootNavigator() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
         }}
-      />
+      >
+        <Stack.Screen
+          name="capture"
+          options={{
+            headerShown: true,
+            presentation: 'modal',
+            title: t('capture.title'),
+            headerStyle: { backgroundColor: colors.background },
+            headerTintColor: colors.text,
+            headerShadowVisible: false,
+          }}
+        />
+      </Stack>
       {loading ? (
         <View
           style={[

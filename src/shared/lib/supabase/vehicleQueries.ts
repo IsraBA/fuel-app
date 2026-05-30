@@ -1,5 +1,5 @@
 import { supabase } from './client';
-import { TABLES } from '@/shared/constants';
+import { TABLES, DEFAULT_VEHICLE_NAME } from '@/shared/constants';
 import { rowToVehicle, type VehicleRow } from './mappers';
 import type { Vehicle } from '@/shared/types';
 
@@ -45,4 +45,12 @@ export async function insertVehicle(vehicle: NewVehicle): Promise<Vehicle> {
     .single();
   if (error) throw error;
   return rowToVehicle(data as VehicleRow);
+}
+
+/** Returns the user's first vehicle id, creating a default one if none exists. */
+export async function getOrCreateDefaultVehicle(): Promise<string> {
+  const existing = await listVehicles();
+  if (existing.length > 0) return existing[0].id;
+  const created = await insertVehicle({ name: DEFAULT_VEHICLE_NAME });
+  return created.id;
 }
