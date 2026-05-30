@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { View, Image, Pressable } from 'react-native';
 import { radius, spacing } from '@/shared/theme';
-import type { CapturedPhoto } from '../types';
 import { FullScreenPhoto } from './FullScreenPhoto';
 
 /** Square thumbnails; tap to open a zoomable, swipe-to-close full-screen viewer. */
-export function PhotoPreview({ photos }: { photos: CapturedPhoto[] }) {
+export function PhotoPreview({ photos }: { photos: { uri: string }[] }) {
   const [active, setActive] = useState<string | null>(null);
   if (photos.length === 0) return null;
   return (

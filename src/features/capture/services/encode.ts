@@ -1,39 +1,49 @@
 import { readAsStringAsync } from 'expo-file-system/legacy';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
-import type { PhotoPayload } from '@/shared/lib/supabase';
 import type { CapturedPhoto } from '../types';
+
+/** The exact image sent to the AI: its base64 + the local uri to preview it. */
+export interface EncodedPhoto {
+  uri: string;
+  base64: string;
+  mimeType: string;
+}
 
 // Send the original bytes untouched while under Groq's ~4MB-per-image limit;
 // only shrink RESOLUTION (compress: 1 = no quality loss) when it doesn't fit.
 const MAX_B64 = 3.8 * 1024 * 1024;
-const FALLBACK_WIDTH = 1000;
+const WIDTHS = [3000, 2400, 2000, 1600, 1200, 1000];
 
-async function resizeToFit(uri: string, originalWidth: number): Promise<string> {
-  const start = Math.min(originalWidth || 3000, 3000);
-  const widths = [...new Set([start, 2400, 2000, 1600, 1200].filter((w) => w <= start))];
-  for (const width of widths) {
+async function resizeToFit(uri: string, originalWidth: number) {
+  const cap = Math.min(originalWidth || 3000, 3000);
+  const candidates = WIDTHS.filter((w) => w <= cap);
+  for (const width of candidates) {
     const out = await manipulateAsync(uri, [{ resize: { width } }], {
       compress: 1,
       base64: true,
       format: SaveFormat.JPEG,
     });
-    if ((out.base64 ?? '').length <= MAX_B64) return out.base64 ?? '';
+    if ((out.base64 ?? '').length <= MAX_B64) return { uri: out.uri, base64: out.base64 ?? '' };
   }
-  const last = await manipulateAsync(uri, [{ resize: { width: FALLBACK_WIDTH } }], {
+  const last = candidates[candidates.length - 1] ?? 1000;
+  const out = await manipulateAsync(uri, [{ resize: { width: last } }], {
     compress: 1,
     base64: true,
     format: SaveFormat.JPEG,
   });
-  return last.base64 ?? '';
+  return { uri: out.uri, base64: out.base64 ?? '' };
 }
 
-async function encodeOne(photo: CapturedPhoto): Promise<PhotoPayload> {
+async function encodeOne(photo: CapturedPhoto): Promise<EncodedPhoto> {
   const original = await readAsStringAsync(photo.uri, { encoding: 'base64' });
-  if (original.length <= MAX_B64) return { base64: original, mimeType: photo.mimeType };
-  return { base64: await resizeToFit(photo.uri, photo.width), mimeType: 'image/jpeg' };
+  if (original.length <= MAX_B64) {
+    return { uri: photo.uri, base64: original, mimeType: photo.mimeType };
+  }
+  const resized = await resizeToFit(photo.uri, photo.width);
+  return { uri: resized.uri, base64: resized.base64, mimeType: 'image/jpeg' };
 }
 
-/** Produces upload payloads for the photos (the heavy step, run while loading). */
-export function encodeForUpload(photos: CapturedPhoto[]): Promise<PhotoPayload[]> {
+/** Produces upload payloads (+ preview uris). The heavy step, run while loading. */
+export function encodeForUpload(photos: CapturedPhoto[]): Promise<EncodedPhoto[]> {
   return Promise.all(photos.map(encodeOne));
 }

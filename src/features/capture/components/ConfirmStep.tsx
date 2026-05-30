@@ -3,7 +3,6 @@ import { TextField, Button, Txt } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
 import { useTheme, spacing } from '@/shared/theme';
 import type { DraftFields } from '../hooks/useConfirmForm';
-import type { CapturedPhoto } from '../types';
 import { PhotoPreview } from './PhotoPreview';
 import { DateField } from './DateField';
 
@@ -13,7 +12,7 @@ interface Props {
   onSave: () => void;
   saving: boolean;
   error?: string | null;
-  photos: CapturedPhoto[];
+  photos: { uri: string }[];
 }
 
 /** Step 2: review the photos + correct the AI-filled values, then confirm. */

@@ -6,7 +6,7 @@ import {
   getOrCreateDefaultVehicle,
 } from '@/shared/lib/supabase';
 import { resolveFilledAt } from '../services/date';
-import { encodeForUpload } from '../services/encode';
+import { encodeForUpload, type EncodedPhoto } from '../services/encode';
 import type { CapturedPhoto } from '../types';
 import type { useConfirmForm } from './useConfirmForm';
 
@@ -18,16 +18,17 @@ export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
   const [phase, setPhase] = useState<Phase>('collect');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [photos, setPhotos] = useState<CapturedPhoto[]>([]);
+  const [photos, setPhotos] = useState<EncodedPhoto[]>([]);
 
   // Both photos go to the AI together, unlabeled — it extracts all fields.
   // Encoding runs here (after the loader shows), not during photo selection.
   const analyze = async (captured: CapturedPhoto[]) => {
-    setPhotos(captured);
     setPhase('analyzing');
     setError(null);
     try {
-      const payload = await encodeForUpload(captured);
+      const encoded = await encodeForUpload(captured);
+      setPhotos(encoded); // preview shows exactly what was sent to the AI
+      const payload = encoded.map((e) => ({ base64: e.base64, mimeType: e.mimeType }));
       form.prefill(await extractFuelData(payload), resolveFilledAt(captured));
     } catch (e) {
       console.warn('extract-fuel-data failed', e);
