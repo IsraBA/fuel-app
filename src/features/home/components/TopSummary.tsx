@@ -16,7 +16,7 @@ interface Props {
 /** Top row: total spent (filled accent) and total distance, split 50/50. */
 export function TopSummary({ totalSpent, totalDistanceKm }: Props) {
   const { t } = useI18n();
-  const { colors } = useTheme();
+  const { colors, pastels } = useTheme();
   const headerRow = { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const };
   return (
     <View style={{ flexDirection: 'row', gap: spacing.md }}>
@@ -29,7 +29,7 @@ export function TopSummary({ totalSpent, totalDistanceKm }: Props) {
         </View>
         <Money amount={totalSpent} size={28} color={WHITE} centsColor={WHITE_DIM} />
       </Card>
-      <Card style={{ flex: 1, gap: spacing.sm, backgroundColor: colors.primaryTint }}>
+      <Card style={{ flex: 1, gap: spacing.sm, backgroundColor: pastels[3] }}>
         <View style={headerRow}>
           <Txt variant="caption" tone="muted">
             {t('stats.totalDistance')}
