@@ -1,6 +1,6 @@
 import { Modal, View, Pressable } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import Gallery from 'react-native-awesome-gallery';
+import { ImageZoom } from '@likashefqet/react-native-image-zoom';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing } from '@/shared/theme';
@@ -20,18 +20,23 @@ function CloseButton({ onClose }: { onClose: () => void }) {
   );
 }
 
-interface Props {
-  uris: string[];
-  index: number | null;
-  onClose: () => void;
-}
-
-/** Natural full-screen gallery: pinch/pan/double-tap zoom + swipe to dismiss. */
-export function FullScreenPhoto({ uris, index, onClose }: Props) {
+/** Full-screen image with smooth pinch/double-tap/pan zoom; tap or back to close. */
+export function FullScreenPhoto({ uri, onClose }: { uri: string | null; onClose: () => void }) {
   return (
-    <Modal visible={index !== null} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={Boolean(uri)} transparent animationType="fade" onRequestClose={onClose}>
       <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#000' }}>
-        <Gallery data={uris} initialIndex={index ?? 0} onSwipeToClose={onClose} />
+        {uri ? (
+          <ImageZoom
+            uri={uri}
+            style={{ flex: 1 }}
+            resizeMode="contain"
+            minScale={1}
+            maxScale={6}
+            doubleTapScale={3}
+            isSingleTapEnabled
+            onSingleTap={onClose}
+          />
+        ) : null}
         <CloseButton onClose={onClose} />
       </GestureHandlerRootView>
     </Modal>
