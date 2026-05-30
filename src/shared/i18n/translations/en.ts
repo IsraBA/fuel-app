@@ -49,6 +49,7 @@ export const en = {
     date: 'Date',
     missingField: 'Please fill this in',
     permissionNeeded: 'Camera/gallery permission is required.',
+    imageTooLarge: 'One of the photos is over 10MB. Please use a smaller image.',
   },
   units: {
     kmPerLiter: 'km/liter',

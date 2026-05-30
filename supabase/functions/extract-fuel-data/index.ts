@@ -1,8 +1,8 @@
-import { groqExtractor } from './adapters/groq.ts';
+import { geminiExtractor } from './adapters/gemini.ts';
 import { extractionResultSchema, EMPTY_RESULT } from './schema.ts';
 
 // 👇 Swap the AI provider here (one line). The rest of the system is unaffected.
-const ACTIVE_EXTRACTOR = groqExtractor;
+const ACTIVE_EXTRACTOR = geminiExtractor;
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',

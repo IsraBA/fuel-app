@@ -5,8 +5,9 @@ import {
   insertFuelEntry,
   getOrCreateDefaultVehicle,
 } from '@/shared/lib/supabase';
+import { useI18n } from '@/shared/i18n';
 import { resolveFilledAt } from '../services/date';
-import { encodeForUpload, type EncodedPhoto } from '../services/encode';
+import { encodeForUpload, IMAGE_TOO_LARGE, type EncodedPhoto } from '../services/encode';
 import type { CapturedPhoto } from '../types';
 import type { useConfirmForm } from './useConfirmForm';
 
@@ -15,6 +16,7 @@ const EMPTY: ExtractionResult = { distanceKm: null, liters: null, price: null };
 
 /** Drives the capture phases: collect → analyze (AI) → confirm → save. */
 export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
+  const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>('collect');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +34,8 @@ export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
       form.prefill(await extractFuelData(payload), resolveFilledAt(captured));
     } catch (e) {
       console.warn('extract-fuel-data failed', e);
-      setError(e instanceof Error ? e.message : String(e));
+      const message = e instanceof Error ? e.message : String(e);
+      setError(message === IMAGE_TOO_LARGE ? t('capture.imageTooLarge') : message);
       form.prefill(EMPTY, resolveFilledAt(captured));
     }
     setPhase('confirm');

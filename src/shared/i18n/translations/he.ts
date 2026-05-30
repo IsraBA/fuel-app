@@ -51,6 +51,7 @@ export const he: Translations = {
     date: 'תאריך',
     missingField: 'נא למלא שדה זה',
     permissionNeeded: 'נדרשת הרשאת מצלמה/גלריה.',
+    imageTooLarge: 'אחת התמונות גדולה מ-10MB. נא להשתמש בתמונה קטנה יותר.',
   },
   units: {
     kmPerLiter: 'ק"מ/ליטר',
