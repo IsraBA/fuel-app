@@ -4,7 +4,7 @@ import { parseExifDate } from './date';
 
 const OPTS: ImagePicker.ImagePickerOptions = {
   base64: true,
-  quality: 0.6,
+  quality: 1,
   exif: true,
   mediaTypes: ['images'],
 };
