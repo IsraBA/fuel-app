@@ -4,6 +4,7 @@ import { Screen } from '@/shared/ui';
 import { useI18n } from '@/shared/i18n';
 import { useConfirmForm } from './hooks/useConfirmForm';
 import { useCaptureFlow } from './hooks/useCaptureFlow';
+import { CaptureHeader } from './components/CaptureHeader';
 import { CollectStep } from './components/CollectStep';
 import { AnalyzingStep } from './components/AnalyzingStep';
 import { ConfirmStep } from './components/ConfirmStep';
@@ -13,6 +14,9 @@ export function CaptureScreen() {
   const { t } = useI18n();
   const form = useConfirmForm();
   const flow = useCaptureFlow(form);
+
+  // Back exits to Home from the first step, or returns to it from later steps.
+  const onBack = () => (flow.phase === 'collect' ? router.back() : flow.back());
 
   const onSave = async () => {
     const draft = form.build();
@@ -25,6 +29,7 @@ export function CaptureScreen() {
 
   return (
     <Screen>
+      <CaptureHeader title={t('capture.title')} onBack={onBack} />
       {flow.phase === 'collect' ? (
         <CollectStep onPhotos={flow.analyze} onManual={flow.manual} />
       ) : null}
@@ -35,6 +40,7 @@ export function CaptureScreen() {
           setField={form.setField}
           onSave={onSave}
           saving={flow.saving}
+          error={flow.error}
         />
       ) : null}
     </Screen>

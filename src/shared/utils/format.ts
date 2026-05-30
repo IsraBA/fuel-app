@@ -25,3 +25,11 @@ export function formatDate(iso: string): string {
   const mm = String(d.getMonth() + 1).padStart(2, '0');
   return `${dd}/${mm}/${d.getFullYear()}`;
 }
+
+/** Formats an ISO date as DD/MM/YYYY HH:MM. */
+export function formatDateTime(iso: string): string {
+  const d = new Date(iso);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mi = String(d.getMinutes()).padStart(2, '0');
+  return `${formatDate(iso)} ${hh}:${mi}`;
+}
