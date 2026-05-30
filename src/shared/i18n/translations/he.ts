@@ -63,6 +63,7 @@ export const he: Translations = {
     efficiency: 'צריכה',
     spending: 'הוצאה',
     pricePerLiter: 'מחיר / ליטר',
+    avgPricePerLiter: 'ממוצע מחיר / ליטר',
     lockedTitle: 'כמעט שם',
     lockedBody: 'הוסף עוד כמה תדלוקים כדי לפתוח מגמות ותובנות.',
     totalLiters: 'סה"כ ליטרים',

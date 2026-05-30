@@ -61,6 +61,7 @@ export const en = {
     efficiency: 'Efficiency',
     spending: 'Spending',
     pricePerLiter: 'Price / liter',
+    avgPricePerLiter: 'Avg price / liter',
     lockedTitle: 'Almost there',
     lockedBody: 'Add a few more fill-ups to unlock trends and insights.',
     totalLiters: 'Total liters',
