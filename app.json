@@ -33,7 +33,8 @@
           "photosPermission": "Allow access to your photos to add fill-up images.",
           "cameraPermission": "Allow camera access to photograph your odometer and pump."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true

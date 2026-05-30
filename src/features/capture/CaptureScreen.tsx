@@ -41,6 +41,7 @@ export function CaptureScreen() {
           onSave={onSave}
           saving={flow.saving}
           error={flow.error}
+          photos={flow.photos}
         />
       ) : null}
     </Screen>

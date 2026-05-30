@@ -17,23 +17,26 @@ export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
   const [phase, setPhase] = useState<Phase>('collect');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [photos, setPhotos] = useState<CapturedPhoto[]>([]);
 
   // Both photos go to the AI together, unlabeled — it extracts all fields.
-  const analyze = async (photos: CapturedPhoto[]) => {
+  const analyze = async (captured: CapturedPhoto[]) => {
+    setPhotos(captured);
     setPhase('analyzing');
     setError(null);
-    const payload = photos.map((p) => ({ base64: p.base64, mimeType: p.mimeType }));
+    const payload = captured.map((p) => ({ base64: p.base64, mimeType: p.mimeType }));
     try {
-      form.prefill(await extractFuelData(payload), resolveFilledAt(photos));
+      form.prefill(await extractFuelData(payload), resolveFilledAt(captured));
     } catch (e) {
       console.warn('extract-fuel-data failed', e);
       setError(e instanceof Error ? e.message : String(e));
-      form.prefill(EMPTY, resolveFilledAt(photos));
+      form.prefill(EMPTY, resolveFilledAt(captured));
     }
     setPhase('confirm');
   };
 
   const manual = () => {
+    setPhotos([]);
     form.prefill(EMPTY, new Date().toISOString());
     setPhase('confirm');
   };
@@ -54,5 +57,5 @@ export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
     }
   };
 
-  return { phase, saving, error, analyze, manual, back, save };
+  return { phase, saving, error, photos, analyze, manual, back, save };
 }
