@@ -22,7 +22,18 @@ export async function extractFuelData(
   const { data, error } = await supabase.functions.invoke(EXTRACT_FUNCTION, {
     body: { images },
   });
-  if (error) throw error;
+  if (error) throw new Error(await describeFunctionError(error));
   const parsed = extractionResultSchema.safeParse(data);
   return parsed.success ? parsed.data : EMPTY;
 }
+
+/** FunctionsHttpError carries the Response in `context`; read its body for detail. */
+async function describeFunctionError(error: unknown): Promise<string> {
+  const context = (error as { context?: Response }).context;
+  if (context && typeof context.text === 'function') {
+    const body = await context.text().catch(() => '');
+    if (body) return body;
+  }
+  return error instanceof Error ? error.message : String(error);
+}
+

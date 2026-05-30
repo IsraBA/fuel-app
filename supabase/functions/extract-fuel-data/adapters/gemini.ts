@@ -18,12 +18,13 @@ Return:
 Read digits carefully. If a value is not clearly readable, return null for it —
 never guess. Do not compute or infer values.`;
 
+// Gemini's responseSchema uses uppercase OpenAPI type enums (OBJECT, NUMBER).
 const RESPONSE_SCHEMA = {
-  type: 'object',
+  type: 'OBJECT',
   properties: {
-    distanceKm: { type: 'number', nullable: true },
-    liters: { type: 'number', nullable: true },
-    price: { type: 'number', nullable: true },
+    distanceKm: { type: 'NUMBER', nullable: true },
+    liters: { type: 'NUMBER', nullable: true },
+    price: { type: 'NUMBER', nullable: true },
   },
   required: ['distanceKm', 'liters', 'price'],
 };
@@ -60,6 +61,8 @@ export const geminiExtractor: FuelExtractor = async (images) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(buildBody(images)),
   });
-  if (!res.ok) throw new Error(`Gemini request failed: ${res.status}`);
+  if (!res.ok) {
+    throw new Error(`Gemini ${res.status}: ${await res.text()}`);
+  }
   return parseResponse(await res.json());
 };
