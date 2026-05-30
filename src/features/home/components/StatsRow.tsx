@@ -16,12 +16,14 @@ export function StatsRow({ summary }: { summary: FuelSummary }) {
         value={formatDecimal(summary.avgKmPerLiter)}
         unit={t('units.kmPerLiter')}
         tint={pastels[0]}
+        icon="leaf-outline"
       />
       <StatTile
         label={t('home.costPerKm')}
         value={formatDecimal(summary.avgCostPerKm, 2)}
         unit={t('units.currency')}
         tint={pastels[4]}
+        icon="cash-outline"
       />
     </View>
   );

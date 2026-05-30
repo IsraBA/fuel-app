@@ -6,8 +6,8 @@ import { useFuelEntries } from '@/features/fuel';
 import { summarize } from '@/features/stats/calculations';
 import { EfficiencyChart, SpendingChart, StatBanner } from '@/features/stats';
 import { MIN_FILLUPS_FOR_TRENDS } from '@/shared/constants';
-import { formatDecimal, groupThousands } from '@/shared/utils/format';
-import { HomeHero } from './components/HomeHero';
+import { formatDecimal } from '@/shared/utils/format';
+import { TopSummary } from './components/TopSummary';
 import { StatsRow } from './components/StatsRow';
 import { RecentFillUps } from './components/RecentFillUps';
 
@@ -64,7 +64,7 @@ export function HomeScreen() {
   const showCharts = entries.length >= MIN_FILLUPS_FOR_TRENDS;
   return (
     <Screen refreshing={refreshing} onRefresh={onRefresh}>
-      <HomeHero totalSpent={summary.totalSpent} />
+      <TopSummary totalSpent={summary.totalSpent} totalDistanceKm={summary.totalDistanceKm} />
       <StatsRow summary={summary} />
       <Button label={t('home.addFillUp')} onPress={goToCapture} variant="secondary" icon="add" />
       <RecentFillUps entries={entries} onDelete={remove} />
@@ -76,14 +76,6 @@ export function HomeScreen() {
           label={t('stats.avgPricePerLiter')}
           value={formatDecimal(summary.avgPricePerLiter, 2)}
           unit={`${t('units.currency')}/${t('units.liter')}`}
-        />
-      ) : null}
-      {showCharts ? (
-        <StatBanner
-          icon="speedometer"
-          label={t('stats.totalDistance')}
-          value={groupThousands(summary.totalDistanceKm)}
-          unit={t('units.km')}
         />
       ) : null}
     </Screen>
