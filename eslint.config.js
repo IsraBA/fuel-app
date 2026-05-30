@@ -7,7 +7,7 @@ module.exports = defineConfig([
   expoConfig,
   eslintConfigPrettier,
   {
-    ignores: ['dist/*', 'node_modules/*', '.expo/*'],
+    ignores: ['dist/*', 'node_modules/*', '.expo/*', 'supabase/functions/*'],
     rules: {
       // Hard project rule: files stay small and readable.
       'max-lines': ['warn', { max: 150, skipBlankLines: true, skipComments: true }],
