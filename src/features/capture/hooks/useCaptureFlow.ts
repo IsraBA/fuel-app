@@ -6,27 +6,28 @@ import {
   getOrCreateDefaultVehicle,
 } from '@/shared/lib/supabase';
 import { resolveFilledAt } from '../services/date';
-import type { usePhotos } from './usePhotos';
+import type { CapturedPhoto } from '../types';
 import type { useConfirmForm } from './useConfirmForm';
 
 type Phase = 'collect' | 'analyzing' | 'confirm';
 const EMPTY: ExtractionResult = { distanceKm: null, liters: null, price: null };
 
-/** Drives the capture phases: collect photos → analyze (AI) → confirm → save. */
-export function useCaptureFlow(
-  photos: ReturnType<typeof usePhotos>,
-  form: ReturnType<typeof useConfirmForm>,
-) {
+/** Drives the capture phases: collect → analyze (AI) → confirm → save. */
+export function useCaptureFlow(form: ReturnType<typeof useConfirmForm>) {
   const [phase, setPhase] = useState<Phase>('collect');
   const [saving, setSaving] = useState(false);
 
-  const analyze = async () => {
-    if (!photos.odometer || !photos.pump) return;
-    const imgs = [photos.odometer, photos.pump];
+  // Both photos go to the AI together, unlabeled — it extracts all fields.
+  const analyze = async (photos: CapturedPhoto[]) => {
     setPhase('analyzing');
-    const payload = imgs.map((p) => ({ base64: p.base64, mimeType: p.mimeType }));
+    const payload = photos.map((p) => ({ base64: p.base64, mimeType: p.mimeType }));
     const result = await extractFuelData(payload).catch(() => EMPTY);
-    form.prefill(result, resolveFilledAt(imgs));
+    form.prefill(result, resolveFilledAt(photos));
+    setPhase('confirm');
+  };
+
+  const manual = () => {
+    form.prefill(EMPTY, new Date().toISOString());
     setPhase('confirm');
   };
 
@@ -41,5 +42,5 @@ export function useCaptureFlow(
     }
   };
 
-  return { phase, saving, analyze, save };
+  return { phase, saving, analyze, manual, save };
 }

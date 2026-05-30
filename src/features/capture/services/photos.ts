@@ -9,9 +9,7 @@ const OPTS: ImagePicker.ImagePickerOptions = {
   mediaTypes: ['images'],
 };
 
-function toPhoto(result: ImagePicker.ImagePickerResult): CapturedPhoto | null {
-  const asset = result.canceled ? null : result.assets[0];
-  if (!asset) return null;
+function assetToPhoto(asset: ImagePicker.ImagePickerAsset): CapturedPhoto {
   return {
     uri: asset.uri,
     base64: asset.base64 ?? '',
@@ -20,14 +18,25 @@ function toPhoto(result: ImagePicker.ImagePickerResult): CapturedPhoto | null {
   };
 }
 
-/** Opens the camera (throws 'permission' if denied). */
-export async function takePhoto(): Promise<CapturedPhoto | null> {
-  const perm = await ImagePicker.requestCameraPermissionsAsync();
-  if (!perm.granted) throw new Error('permission');
-  return toPhoto(await ImagePicker.launchCameraAsync(OPTS));
+/** Picks up to two photos from the gallery in a single selection. */
+export async function pickTwoPhotos(): Promise<CapturedPhoto[]> {
+  const result = await ImagePicker.launchImageLibraryAsync({
+    ...OPTS,
+    allowsMultipleSelection: true,
+    selectionLimit: 2,
+  });
+  return result.canceled ? [] : result.assets.slice(0, 2).map(assetToPhoto);
 }
 
-/** Opens the gallery (the modern Android picker needs no permission). */
-export async function pickPhoto(): Promise<CapturedPhoto | null> {
-  return toPhoto(await ImagePicker.launchImageLibraryAsync(OPTS));
+/** Opens the camera twice in a row (throws 'permission' if denied). */
+export async function takeTwoPhotos(): Promise<CapturedPhoto[]> {
+  const perm = await ImagePicker.requestCameraPermissionsAsync();
+  if (!perm.granted) throw new Error('permission');
+  const photos: CapturedPhoto[] = [];
+  for (let i = 0; i < 2; i += 1) {
+    const result = await ImagePicker.launchCameraAsync(OPTS);
+    if (result.canceled) break;
+    photos.push(assetToPhoto(result.assets[0]));
+  }
+  return photos;
 }
