@@ -36,7 +36,12 @@ export function FillUpRow({ entry, index = 0, onDelete }: Props) {
             {formatDate(entry.filledAt)} · {formatDecimal(entry.liters)} {t('units.liter')}
           </Txt>
         </View>
-        <Money amount={entry.price} size={20} />
+        <View style={{ alignItems: 'flex-end', gap: 2 }}>
+          <Money amount={entry.price} size={20} />
+          <Txt variant="caption" tone="muted">
+            {formatDecimal(entry.distanceKm)} {t('units.km')}
+          </Txt>
+        </View>
       </Card>
     </Pressable>
   );
