@@ -1,14 +1,27 @@
-import { Stack } from 'expo-router';
+import { useEffect } from 'react';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { AppProviders } from '@/shared/providers/AppProviders';
 import { useTheme } from '@/shared/theme';
+import { useAuth } from '@/features/auth';
 
-/**
- * Root layout. Thin by design — only wires global providers and the navigator.
- * All real screen logic lives under src/features/* (see ARCHITECTURE.md).
- */
+/** Redirects to /login when signed out, and away from it once signed in. */
+function useProtectedRoute(session: unknown, loading: boolean) {
+  const segments = useSegments();
+  const router = useRouter();
+  useEffect(() => {
+    if (loading) return;
+    const inAuth = segments[0] === 'login';
+    if (!session && !inAuth) router.replace('/login');
+    else if (session && inAuth) router.replace('/');
+  }, [session, loading, segments, router]);
+}
+
 function RootNavigator() {
   const { colors, scheme } = useTheme();
+  const { session, loading } = useAuth();
+  useProtectedRoute(session, loading);
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -18,6 +31,16 @@ function RootNavigator() {
           contentStyle: { backgroundColor: colors.background },
         }}
       />
+      {loading ? (
+        <View
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
+          ]}
+        >
+          <ActivityIndicator color={colors.primary} />
+        </View>
+      ) : null}
     </>
   );
 }

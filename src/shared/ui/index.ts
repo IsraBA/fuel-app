@@ -8,3 +8,4 @@ export { SectionHeader } from './SectionHeader';
 export { StatTile } from './StatTile';
 export { EmptyState } from './EmptyState';
 export { SegmentedControl } from './SegmentedControl';
+export { TextField } from './TextField';
