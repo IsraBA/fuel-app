@@ -1,6 +1,6 @@
 import type { ExtractionResult, FuelExtractor, ImageInput } from '../types.ts';
 
-const MODEL = 'meta-llama/llama-4-maverick-17b-128e-instruct';
+const MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
 const ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 
 const PROMPT = `You are extracting data from two photos taken at a fuel station.
